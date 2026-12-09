@@ -804,6 +804,7 @@
         .score-box {
             text-align: right;
             flex-shrink: 0;
+            display: none;
         }
 
         .score-num {
@@ -1355,10 +1356,10 @@
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             overflow-x: auto;
-            padding: 3px 2px 5px;
-            margin-top: 2px;
+            padding: 8px 2px 10px;
+            margin-top: 4px;
             -webkit-overflow-scrolling: touch;
         }
 
@@ -1367,10 +1368,14 @@
             background: #1e293b;
             border: 1px solid #475569;
             color: #e2e8f0;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 800;
-            padding: 6px 10px;
+            padding: 10px 14px;
             border-radius: 999px;
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .quick-msg-btn.angry {
@@ -1437,6 +1442,195 @@
            ========================================================= */
         body.in-game-mode {
             padding: 6px 10px 8px;
+            height: 100dvh;
+            min-height: 100dvh;
+            overflow-y: auto;
+        }
+
+        body.in-game-mode .main-wrap {
+            justify-content: space-between;
+            flex: 1;
+            width: 100%;
+        }
+
+        body.in-game-mode .game-wrap {
+            flex: 1;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        body.in-game-mode .app-header {
+            gap: 4px;
+            margin-bottom: 4px;
+            flex-shrink: 0;
+        }
+
+        body.in-game-mode .brand-logo {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+        }
+
+        body.in-game-mode .brand-disc {
+            width: 15px;
+            height: 15px;
+        }
+
+        body.in-game-mode .brand-title {
+            font-size: 14px;
+        }
+
+        body.in-game-mode .brand-sub {
+            font-size: 9px;
+        }
+
+        body.in-game-mode .pill-btn,
+        body.in-game-mode .leave-mini-btn {
+            padding: 4px 9px;
+            font-size: 10px;
+        }
+
+        body.in-game-mode .header-sub-row {
+            padding: 4px 9px;
+            border-radius: 10px;
+        }
+
+        body.in-game-mode .player-card-wrap {
+            margin: 2px 0;
+        }
+
+        body.in-game-mode .player-card {
+            padding: 6px 12px;
+            border-radius: 12px;
+        }
+
+        body.in-game-mode .player-disc-icon {
+            width: 26px;
+            height: 26px;
+        }
+
+        body.in-game-mode .player-name {
+            font-size: 13px;
+        }
+
+        body.in-game-mode .player-status {
+            font-size: 10px;
+            line-height: 1.25;
+        }
+
+        body.in-game-mode .winrate-panel {
+            padding: 4px 9px;
+            margin: 2px 0;
+            border-radius: 10px;
+        }
+
+        body.in-game-mode .winrate-labels {
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+
+        body.in-game-mode .winrate-track {
+            height: 7px;
+        }
+
+        body.in-game-mode .turn-banner {
+            padding: 4px 10px;
+            margin: 2px 0 3px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
+        body.in-game-mode .board-outer {
+            margin: 1px 0 2px;
+        }
+
+        body.in-game-mode .board-frame {
+            max-width: min(94vw, 410px, calc(100dvh - 305px));
+            padding: 4px 9px 9px 4px;
+            border-radius: 14px;
+            grid-template-columns: 15px 1fr;
+            grid-template-rows: 24px 17px 1fr;
+            gap: 1px 2px;
+            box-shadow:
+                0 12px 24px rgba(0, 0, 0, 0.72),
+                0 4px 0 #7a582b,
+                inset 0 2px 2px rgba(255, 255, 255, 0.45);
+        }
+
+        body.in-game-mode .top-preview-coin {
+            width: 72%;
+        }
+
+        body.in-game-mode .coord-col-labels {
+            font-size: 11px;
+        }
+
+        body.in-game-mode .coord-row-labels {
+            font-size: 10px;
+        }
+
+        body.in-game-mode .board-grid {
+            padding: 4px;
+            gap: 3px;
+        }
+
+        body.in-game-mode .chat-scroll-bar {
+            padding: 7px 2px 9px;
+            margin-top: 3px;
+            gap: 8px;
+        }
+
+        body.in-game-mode .quick-msg-btn {
+            padding: 9px 13px;
+            font-size: 12px;
+            min-height: 36px;
+        }
+
+        body.in-game-mode .controls-area {
+            margin-top: 4px;
+        }
+
+        body.in-game-mode .action-btn {
+            padding: 9px 6px;
+            font-size: 11px;
+            border-radius: 10px;
+        }
+
+        body.in-game-mode .app-footer {
+            margin-top: 6px;
+            padding-bottom: 2px;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .result-outcome-pill {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .result-outcome-pill.win {
+            background: rgba(250, 204, 21, 0.22);
+            border: 1px solid rgba(253, 224, 71, 0.75);
+            color: #fde047;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+        }
+
+        .result-outcome-pill.lose {
+            background: rgba(51, 65, 85, 0.65);
+            border: 1px solid #475569;
+            color: #94a3b8;
+        }
+
+        .result-outcome-pill.draw {
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.6);
+            color: #7dd3fc;
         }
 
         body.in-game-mode .main-wrap {
@@ -1924,6 +2118,50 @@
             justify-content: center;
             padding: 14px;
             overflow-y: auto;
+            pointer-events: auto;
+            touch-action: manipulation;
+        }
+
+        #resultModal {
+            z-index: 52;
+        }
+
+        #leave-modal,
+        #resign-modal,
+        #sns-invite-modal {
+            z-index: 80;
+        }
+
+        .modal-box {
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 18px;
+            max-width: 350px;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8);
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
+        }
+
+        .modal-btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .modal-btn-row > button {
+            flex: 1;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            position: relative;
+            z-index: 3;
+            pointer-events: auto;
+            touch-action: manipulation;
         }
 
         .modal-box {
@@ -1985,6 +2223,9 @@
             border-radius: 16px;
             padding: 15px;
             text-align: center;
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
         }
 
         .score-compare-box {
@@ -2631,16 +2872,16 @@
                 <p id="result-reason" style="font-size:11px;color:#cbd5e1;">対局が終了しました</p>
 
                 <div class="score-compare-box">
-                    <div>
+                    <div style="flex:1;min-width:0;">
                         <div class="mini-disc-red" style="margin:0 auto 4px;"></div>
-                        <div id="result-black-name" style="font-size:11px;font-weight:700;color:#cbd5e1;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">赤</div>
-                        <div id="result-black-score" style="font-size:20px;font-weight:900;font-family:monospace;">0</div>
+                        <div id="result-black-name" style="font-size:12px;font-weight:800;color:#f8fafc;max-width:115px;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">赤</div>
+                        <div id="result-black-outcome" class="result-outcome-pill win">🏆 WIN</div>
                     </div>
-                    <div style="font-size:12px;font-weight:900;color:#fbbf24;">VS</div>
-                    <div>
+                    <div style="font-size:13px;font-weight:900;color:#fbbf24;padding:0 6px;">VS</div>
+                    <div style="flex:1;min-width:0;">
                         <div class="mini-disc-blue" style="margin:0 auto 4px;"></div>
-                        <div id="result-white-name" style="font-size:11px;font-weight:700;color:#cbd5e1;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">青</div>
-                        <div id="result-white-score" style="font-size:20px;font-weight:900;font-family:monospace;">0</div>
+                        <div id="result-white-name" style="font-size:12px;font-weight:800;color:#f8fafc;max-width:115px;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">青</div>
+                        <div id="result-white-outcome" class="result-outcome-pill lose">LOSE</div>
                     </div>
                 </div>
 
@@ -2829,6 +3070,7 @@
 
             let lastPongAt = Date.now();
             let isReconnectingNow = false;
+            let reconnectStartedAt = 0;
             let lastResumeHandledAt = 0;
             let currentBadgeStateKey = '';
 
@@ -4084,12 +4326,27 @@
             // =========================================================
             // 9. 無限サイレント自動復旧
             // =========================================================
+            function syncConnectedBadgeForCurrentPhase() {
+                if (!gameState) return;
+                if (gameState.phase === 'playing') {
+                    setConnectionBadge('connected', '対戦中');
+                } else if (gameState.phase === 'waiting') {
+                    setConnectionBadge('waiting', gameState.guestJoined ? '準備完了待ち' : '接続待ち');
+                } else if (gameState.phase === 'finished') {
+                    setConnectionBadge('connected', '相手接続中');
+                }
+            }
+
             function startHeartbeatAndHealthCheck() {
                 stopHeartbeatAndHealthCheck();
                 lastPongAt = Date.now();
 
                 heartbeatTimer = setInterval(() => {
                     if (playMode !== 'online' || intentionalLeave || !gameState) return;
+
+                    if (isReconnectingNow && Date.now() - reconnectStartedAt > 4000) {
+                        isReconnectingNow = false;
+                    }
 
                     if (!navigator.onLine || !peer || peer.disconnected || peer.destroyed) {
                         triggerAutoReconnect();
@@ -4123,6 +4380,10 @@
                     if (playMode !== 'online' || intentionalLeave || !gameState) return;
                     if (!navigator.onLine) return;
 
+                    if (isReconnectingNow && Date.now() - reconnectStartedAt > 4000) {
+                        isReconnectingNow = false;
+                    }
+
                     if (!peer || peer.destroyed) {
                         triggerAutoReconnect();
                     } else if (peer.disconnected) {
@@ -4139,22 +4400,36 @@
             }
 
             function triggerAutoReconnect() {
-                if (isReconnectingNow || intentionalLeave || playMode !== 'online' || !currentRoomId) return;
+                if (intentionalLeave || playMode !== 'online' || !currentRoomId) return;
+                if (isReconnectingNow) {
+                    if (Date.now() - reconnectStartedAt < 3500) return;
+                    isReconnectingNow = false;
+                }
                 if (typeof window.Peer === 'undefined') return;
 
                 if (!peer || peer.destroyed) {
                     isReconnectingNow = true;
+                    reconnectStartedAt = Date.now();
                     if (isHost) initHostPeer(currentRoomId, true);
                     else initGuestPeerAndConnect(currentRoomId, true);
                     return;
                 }
 
                 if (peer.disconnected) {
-                    try { peer.reconnect(); } catch (e) {}
+                    try {
+                        peer.reconnect();
+                    } catch (e) {
+                        isReconnectingNow = true;
+                        reconnectStartedAt = Date.now();
+                        if (isHost) initHostPeer(currentRoomId, true);
+                        else initGuestPeerAndConnect(currentRoomId, true);
+                        return;
+                    }
                 }
 
                 if (!isHost && (!conn || !conn.open) && peer.open) {
                     isReconnectingNow = true;
+                    reconnectStartedAt = Date.now();
                     connectGuestToHost(currentRoomId, true);
                 }
             }
@@ -4527,15 +4802,18 @@
                     }
 
                     if (conn && conn.open) {
-                        try {
-                            incomingConn.on('open', () => {
-                                incomingConn.send({
-                                    type: 'SPECTATE_SYNC',
-                                    state: gameState
+                        if (lastPongAt && Date.now() - lastPongAt < 6000) {
+                            try {
+                                incomingConn.on('open', () => {
+                                    incomingConn.send({
+                                        type: 'SPECTATE_SYNC',
+                                        state: gameState
+                                    });
                                 });
-                            });
-                        } catch (e) {}
-                        return;
+                            } catch (e) {}
+                            return;
+                        }
+                        try { conn.close(); } catch (e) {}
                     }
 
                     conn = incomingConn;
@@ -4543,29 +4821,55 @@
                 });
 
                 peer.on('disconnected', () => {
+                    isReconnectingNow = false;
                     if (intentionalLeave) return;
-                    setConnectionBadge('standby_bg', '接続待ち');
+                    if (!conn || !conn.open) {
+                        setConnectionBadge('standby_bg', '接続待ち');
+                    }
+                    try {
+                        if (peer && !peer.destroyed) peer.reconnect();
+                    } catch (e) {}
                     scheduleSilentHostRetry(roomId, true);
                 });
 
-                peer.on('error', () => {
+                peer.on('error', (err) => {
                     isReconnectingNow = false;
                     if (intentionalLeave) return;
-                    setConnectionBadge('standby_bg', '接続待ち');
+                    if (err && err.type === 'unavailable-id') {
+                        scheduleSilentHostRetry(roomId, true);
+                        return;
+                    }
+                    if (!conn || !conn.open) {
+                        setConnectionBadge('standby_bg', '接続待ち');
+                    }
                     scheduleSilentHostRetry(roomId, true);
                 });
             }
 
             function attachHostConnectionListeners(connection) {
                 connection.on('open', () => {
-                    if (intentionalLeave) return;
+                    if (intentionalLeave || conn !== connection) return;
+                    isReconnectingNow = false;
                     lastPongAt = Date.now();
                     startHeartbeatAndHealthCheck();
+                    syncConnectedBadgeForCurrentPhase();
+
+                    if (gameState && gameState.phase !== 'waiting') {
+                        ensureOwnNicknameInState();
+                        const peerColor = myColor === 1 ? 2 : 1;
+                        sendToPeer({
+                            type: 'SYNC_HANDSHAKE',
+                            state: gameState,
+                            yourColor: peerColor
+                        });
+                    }
                 });
 
                 connection.on('data', (msg) => {
-                    if (intentionalLeave || !msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
+                    if (intentionalLeave || conn !== connection || !msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
+                    isReconnectingNow = false;
                     lastPongAt = Date.now();
+                    syncConnectedBadgeForCurrentPhase();
 
                     switch (msg.type) {
                         case 'PING':
@@ -4714,7 +5018,8 @@
                 });
 
                 connection.on('close', () => {
-                    if (intentionalLeave || !gameState) return;
+                    if (intentionalLeave || !gameState || conn !== connection) return;
+                    conn = null;
                     if (gameState.phase === 'finished') {
                         setConnectionBadge('standby_bg', '次戦待機中');
                     } else {
@@ -4816,20 +5121,29 @@
                 }
 
                 peer.on('open', () => {
+                    isReconnectingNow = false;
                     if (intentionalLeave) return;
                     connectGuestToHost(roomId, isRestoreFlow);
                 });
 
                 peer.on('disconnected', () => {
+                    isReconnectingNow = false;
                     if (intentionalLeave) return;
-                    setConnectionBadge('standby_bg', '接続待ち');
+                    if (!conn || !conn.open) {
+                        setConnectionBadge('standby_bg', '接続待ち');
+                    }
+                    try {
+                        if (peer && !peer.destroyed) peer.reconnect();
+                    } catch (e) {}
                     scheduleSilentGuestRetry(roomId, true);
                 });
 
                 peer.on('error', () => {
                     isReconnectingNow = false;
                     if (intentionalLeave) return;
-                    setConnectionBadge('standby_bg', '接続待ち');
+                    if (!conn || !conn.open) {
+                        setConnectionBadge('standby_bg', '接続待ち');
+                    }
                     scheduleSilentGuestRetry(roomId, true);
                 });
             }
@@ -4839,7 +5153,9 @@
 
                 const targetFullId = PEER_PREFIX + roomId;
                 if (conn) {
-                    try { conn.close(); } catch (e) {}
+                    const prevConn = conn;
+                    conn = null;
+                    try { prevConn.close(); } catch (e) {}
                 }
 
                 let attemptDone = false;
@@ -4847,8 +5163,9 @@
                 conn = currentConn;
 
                 const attemptTimeout = setTimeout(() => {
-                    if (!attemptDone && !intentionalLeave && currentRoomId === roomId) {
+                    if (!attemptDone && !intentionalLeave && currentRoomId === roomId && conn === currentConn) {
                         isReconnectingNow = false;
+                        conn = null;
                         try { currentConn.close(); } catch (e) {}
                         scheduleSilentGuestRetry(roomId, isRestoreFlow);
                     }
@@ -4860,7 +5177,7 @@
                     if (guestRetryTimer) { clearTimeout(guestRetryTimer); guestRetryTimer = null; }
                     isReconnectingNow = false;
 
-                    if (intentionalLeave) {
+                    if (intentionalLeave || conn !== currentConn) {
                         try { currentConn.close(); } catch (e) {}
                         return;
                     }
@@ -4869,6 +5186,7 @@
                     startHeartbeatAndHealthCheck();
                     updateUrlParam(roomId);
                     ensureOwnNicknameInState();
+                    syncConnectedBadgeForCurrentPhase();
 
                     const hasJoinedPreviously = Boolean(
                         isRestoreFlow ||
@@ -4880,14 +5198,12 @@
                     );
 
                     if (hasJoinedPreviously) {
-                        setConnectionBadge('connected', gameState && gameState.phase === 'playing' ? '対戦中' : '準備完了待ち');
                         sendToPeer({
                             type: 'SYNC_HANDSHAKE',
                             state: gameState,
                             yourColor: myColor === 1 ? 2 : 1
                         });
                     } else {
-                        setConnectionBadge('connected', '準備完了待ち');
                         sendToPeer({
                             type: 'JOIN_INITIAL',
                             name: myNickName
@@ -4896,8 +5212,10 @@
                 });
 
                 currentConn.on('data', (msg) => {
-                    if (intentionalLeave || !msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
+                    if (intentionalLeave || conn !== currentConn || !msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
+                    isReconnectingNow = false;
                     lastPongAt = Date.now();
+                    syncConnectedBadgeForCurrentPhase();
 
                     switch (msg.type) {
                         case 'PING':
@@ -5024,7 +5342,8 @@
                 currentConn.on('close', () => {
                     clearTimeout(attemptTimeout);
                     isReconnectingNow = false;
-                    if (intentionalLeave) return;
+                    if (intentionalLeave || conn !== currentConn) return;
+                    conn = null;
 
                     if (gameState && gameState.phase === 'finished') {
                         setConnectionBadge('standby_bg', '次戦待機中');
@@ -5037,7 +5356,8 @@
                 currentConn.on('error', () => {
                     clearTimeout(attemptTimeout);
                     isReconnectingNow = false;
-                    if (intentionalLeave) return;
+                    if (intentionalLeave || conn !== currentConn) return;
+                    conn = null;
                     scheduleSilentGuestRetry(roomId, isRestoreFlow);
                 });
             }
@@ -6087,8 +6407,29 @@
 
                 document.getElementById('result-black-name').textContent = gameState.blackName;
                 document.getElementById('result-white-name').textContent = gameState.whiteName;
-                document.getElementById('result-black-score').textContent = scores.red;
-                document.getElementById('result-white-score').textContent = scores.blue;
+
+                const winner = gameState.winnerInfo ? gameState.winnerInfo.winner : 'draw';
+                const redOutcomeEl = document.getElementById('result-black-outcome');
+                const blueOutcomeEl = document.getElementById('result-white-outcome');
+                if (redOutcomeEl && blueOutcomeEl) {
+                    if (winner === 1) {
+                        redOutcomeEl.textContent = '🏆 WIN';
+                        redOutcomeEl.className = 'result-outcome-pill win';
+                        blueOutcomeEl.textContent = 'LOSE';
+                        blueOutcomeEl.className = 'result-outcome-pill lose';
+                    } else if (winner === 2) {
+                        redOutcomeEl.textContent = 'LOSE';
+                        redOutcomeEl.className = 'result-outcome-pill lose';
+                        blueOutcomeEl.textContent = '🏆 WIN';
+                        blueOutcomeEl.className = 'result-outcome-pill win';
+                    } else {
+                        redOutcomeEl.textContent = 'DRAW';
+                        redOutcomeEl.className = 'result-outcome-pill draw';
+                        blueOutcomeEl.textContent = 'DRAW';
+                        blueOutcomeEl.className = 'result-outcome-pill draw';
+                    }
+                }
+
                 reasonEl.textContent = gameState.winnerInfo ? gameState.winnerInfo.reason : '対局が終了しました';
 
                 if (outcome === 'kanzen') {
@@ -6802,57 +7143,57 @@
                 document.getElementById('btn-leave-room').addEventListener('click', openLeaveConfirm);
                 document.getElementById('btn-waiting-leave').addEventListener('click', openLeaveConfirm);
                 document.getElementById('btn-game-leave').addEventListener('click', openLeaveConfirm);
-                document.getElementById('btn-result-lobby').addEventListener('click', openLeaveConfirm);
+
+                const resultLobbyBtn = document.getElementById('btn-result-lobby');
+                let lastResultLobbyTapAt = 0;
+                const handleResultLobbyTap = (e) => {
+                    if (e && e.type === 'touchend') {
+                        if (e.cancelable) e.preventDefault();
+                    }
+                    const now = Date.now();
+                    if (now - lastResultLobbyTapAt < 260) return;
+                    lastResultLobbyTapAt = now;
+
+                    if (finaleChargeTimer) { clearTimeout(finaleChargeTimer); finaleChargeTimer = null; }
+                    if (finaleOverlayTimer) { clearTimeout(finaleOverlayTimer); finaleOverlayTimer = null; }
+                    const finaleEl = document.getElementById('finale-overlay');
+                    if (finaleEl) finaleEl.classList.add('hidden');
+                    const fxEl = document.getElementById('fx-canvas');
+                    if (fxEl) fxEl.style.pointerEvents = 'none';
+
+                    openLeaveConfirm();
+                };
+                resultLobbyBtn.addEventListener('click', handleResultLobbyTap);
+                resultLobbyBtn.addEventListener('touchend', handleResultLobbyTap, { passive: false });
 
                 document.getElementById('btn-cancel-leave').addEventListener('click', () => {
                     document.getElementById('leave-modal').classList.add('hidden');
                 });
-                document.getElementById('btn-confirm-leave').addEventListener('click', () => {
-                    document.getElementById('leave-modal').classList.add('hidden');
+
+                const confirmLeaveBtn = document.getElementById('btn-confirm-leave');
+                let lastConfirmLeaveTapAt = 0;
+                const handleConfirmLeaveTap = (e) => {
+                    if (e && e.type === 'touchend') {
+                        if (e.cancelable) e.preventDefault();
+                    }
+                    const now = Date.now();
+                    if (now - lastConfirmLeaveTapAt < 350) return;
+                    lastConfirmLeaveTapAt = now;
+
+                    const leaveModalEl = document.getElementById('leave-modal');
+                    const resultModalEl = document.getElementById('resultModal');
+                    if (leaveModalEl) leaveModalEl.classList.add('hidden');
+                    if (resultModalEl) resultModalEl.classList.add('hidden');
+                    hideAllOverlays();
                     leaveRoom();
-                });
-
-                document.querySelectorAll('.quick-msg-btn').forEach(btn => {
-                    btn.addEventListener('click', () => sendQuickChatMessage(btn.textContent.trim()));
-                });
-
-                document.querySelectorAll('.rematch-opt-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        selectedRematchOption = btn.dataset.rematchOpt;
-                        updateRematchOptionButtonsUI();
-
-                        let peerMirrorOpt = selectedRematchOption;
-                        if (selectedRematchOption === 'me_black') peerMirrorOpt = 'me_white';
-                        else if (selectedRematchOption === 'me_white') peerMirrorOpt = 'me_black';
-
-                        const labelText = btn.querySelector('span:first-child').textContent;
-                        sendToPeer({
-                            type: 'REMATCH_SETUP',
-                            action: 'preview',
-                            peerPerspectiveOption: peerMirrorOpt,
-                            label: labelText
-                        });
-                    });
-                });
-
-                document.getElementById('btn-local-rematch-now').addEventListener('click', () => {
-                    document.getElementById('resultModal').classList.add('hidden');
-                    transitionToNextMatchReadyLobby(1, 2, false);
-                });
-
-                document.getElementById('btn-start-next-match').addEventListener('click', () => {
-                    const { newHostColor, newGuestColor } = computeNextMatchColors(selectedRematchOption);
-                    transitionToNextMatchReadyLobby(newHostColor, newGuestColor, true);
-                });
-
-                document.getElementById('btn-result-open-review').addEventListener('click', openReviewModal);
-                document.getElementById('btn-close-review').addEventListener('click', () => {
-                    switchView('game');
-                    document.getElementById('resultModal').classList.remove('hidden');
-                });
-                document.getElementById('btn-review-first').addEventListener('click', () => selectReviewStep(0));
-                document.getElementById('btn-review-prev').addEventListener('click', () => selectReviewStep(reviewSelectedMoveIndex - 1));
-                document.getElementById('btn-review-next').addEventListener('click', () => selectReviewStep(reviewSelectedMoveIndex + 1));
+                    setTimeout(() => {
+                        if (currentRoomId !== '' || gameState !== null) {
+                            finalizeLocalLeaveCleanup();
+                        }
+                    }, 240);
+                };
+                confirmLeaveBtn.addEventListener('click', handleConfirmLeaveTap);
+                confirmLeaveBtn.addEventListener('touchend', handleConfirmLeaveTap, { passive: false });
                 document.getElementById('btn-review-last').addEventListener('click', () => {
                     const len = (gameState && gameState.moveHistory) ? gameState.moveHistory.length : 1;
                     selectReviewStep(len - 1);
