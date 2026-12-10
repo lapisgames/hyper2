@@ -6251,6 +6251,52 @@
             // =========================================================
             // 15. 部屋作成・参加・AI対戦・1台で二人対戦・退出処理
             // =========================================================
+            function joinNewOnlineRoom(roomId) {
+                const cleanId = sanitizeRoomId(roomId);
+                if (cleanId.length < 4) {
+                    showToast('ルームIDを正しく入力してください', 'warning');
+                    return;
+                }
+
+                try {
+                    const activeRaw = localStorage.getItem(ACTIVE_HOST_LOCK_KEY);
+                    if (activeRaw) {
+                        const activeObj = JSON.parse(activeRaw);
+                        if (activeObj && activeObj.roomId === cleanId && activeObj.tabId === TAB_INSTANCE_ID) {
+                            showToast('自分が作成したルームには同じタブから参加できません', 'error');
+                            switchView('lobby');
+                            return;
+                        }
+                    }
+                } catch (e) {}
+
+                const name = getPlayerNameInput();
+                myNickName = name;
+                const inputEl = document.getElementById('input-player-name');
+                if (inputEl && !inputEl.value.trim()) {
+                    inputEl.value = name;
+                }
+
+                playMode = 'online';
+                isHost = false;
+                myColor = 2;
+                lastRenderedBoard = null;
+                pendingResultScores = null;
+                resetAllPreviewStates();
+
+                gameState = buildInitialGameState({
+                    hostName: 'ホストへ接続中...',
+                    guestName: name,
+                    hostColor: 1,
+                    phase: 'waiting',
+                    hostReady: false,
+                    guestReady: false
+                });
+
+                renderCurrentScreen();
+                initGuestPeer(cleanId, false);
+            }
+
             function handleCreateRoom() {
                 getAudioContext();
                 const limitCheck = checkSingleDeviceRoomCreationLimit();
@@ -6295,48 +6341,7 @@
             function handleJoinRoom() {
                 getAudioContext();
                 const rawRoomId = document.getElementById('input-room-id').value;
-                const roomId = sanitizeRoomId(rawRoomId);
-                if (roomId.length < 4) {
-                    showToast('ルームIDを正しく入力してください', 'warning');
-                    return;
-                }
-
-                try {
-                    const activeRaw = localStorage.getItem(ACTIVE_HOST_LOCK_KEY);
-                    if (activeRaw) {
-                        const activeObj = JSON.parse(activeRaw);
-                        if (activeObj && activeObj.roomId === roomId && activeObj.tabId === TAB_INSTANCE_ID) {
-                            showToast('自分が作成したルームには同じタブから参加できません', 'error');
-                            return;
-                        }
-                    }
-                } catch (e) {}
-
-                const name = getPlayerNameInput();
-                myNickName = name;
-                const inputEl = document.getElementById('input-player-name');
-                if (inputEl && !inputEl.value.trim()) {
-                    inputEl.value = name;
-                }
-
-                playMode = 'online';
-                isHost = false;
-                myColor = 2;
-                lastRenderedBoard = null;
-                pendingResultScores = null;
-                resetAllPreviewStates();
-
-                gameState = buildInitialGameState({
-                    hostName: 'ホストへ接続中...',
-                    guestName: name,
-                    hostColor: 1,
-                    phase: 'waiting',
-                    hostReady: false,
-                    guestReady: false
-                });
-
-                renderCurrentScreen();
-                initGuestPeer(roomId, false);
+                joinNewOnlineRoom(rawRoomId);
             }
 
             function startOfflineTwoPlayerMode() {
@@ -6915,9 +6920,12 @@
                         if (isHost) initHostPeer(urlRoomId, true);
                         else initGuestPeer(urlRoomId, true);
                     } else {
+                        if (saved && saved.roomId && saved.roomId !== urlRoomId) {
+                            clearSavedSession();
+                        }
                         document.getElementById('input-room-id').value = urlRoomId;
-                        switchView('lobby');
-                        showToast(`招待ルーム（ID: ${urlRoomId}）が入力されました。「参加する」を押してください`, 'info');
+                        joinNewOnlineRoom(urlRoomId);
+                        showToast(`招待ルーム（ID: ${urlRoomId}）に入室しました`, 'info');
                     }
                     return;
                 }
